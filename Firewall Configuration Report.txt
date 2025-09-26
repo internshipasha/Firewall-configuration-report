@@ -1,0 +1,99 @@
+Firewall Configuration Report
+
+1. Objective
+
+The objective of this task was to configure the firewall to restrict insecure services (Telnet) and allow secure services (SSH), while testing and verifying the effectiveness of the rules.
+
+
+---
+
+2. Steps Performed
+
+Step 1: Open Firewall Configuration Tool
+
+Opened Windows Defender Firewall with Advanced Security.
+
+This tool was used to create and manage inbound rules.
+
+
+
+---
+
+Step 2: List Current Firewall Rules
+
+Reviewed all existing inbound rules.
+
+Observed rules for applications such as AnyDesk, Bitvise SSH Server, and system services.
+
+Confirmed no conflicting rules before adding new ones.
+
+
+
+---
+
+Step 3: Add Rule to Block Inbound Traffic on Port 23 (Telnet)
+
+Created a new inbound rule:
+
+Protocol: TCP
+
+Port: 23
+
+Action: Block the connection
+
+
+This was done to block insecure Telnet traffic.
+
+
+
+---
+
+Step 4: Test the Rule
+
+Ran an Nmap scan to verify the rule:
+
+nmap -p 23 <system_IP>
+
+Result:
+
+23/tcp closed telnet
+
+The output confirmed that Telnet traffic was successfully blocked.
+
+
+
+---
+
+Step 5: Add Rule to Allow SSH (Port 22)
+
+Verified inbound rule for TCP port 22 (SSH).
+
+Ensured Bitvise SSH Server rule was active.
+
+This allows secure access to the system using SSH.
+
+
+
+---
+
+Step 6: Remove the Test Block Rule
+
+After testing, removed the Telnet block rule.
+
+Firewall rules were restored to their original state, with SSH still allowed.
+
+
+
+---
+
+3. Conclusion
+
+The firewall was successfully configured and tested.
+
+Insecure Telnet access (port 23) was blocked.
+
+Secure SSH access (port 22) was allowed.
+
+Verification was performed using Nmap.
+
+Test rule was removed, ensuring the firewall returned to its intended configuration.
